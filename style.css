@@ -1,11 +1,188 @@
-*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#fff;font-family:-apple-system,"PingFang TC",sans-serif;padding-bottom:76px}
-header{position:sticky;top:0;background:#000;border-bottom:3px solid #e10600;padding:14px 16px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.page{display:none;padding:16px}.page.active{display:block}
-.card{background:#1a1a1a;border-radius:12px;padding:12px;margin:8px 0}
-.team-title{margin:20px 0 4px;color:#ff5a52;font-size:16px}
-.en{color:#bbb}.pts{float:right;color:#ffd34d;font-weight:700}
-.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:#333;color:#ccc}
-.badge.live{background:#123d1e;color:#7ee787}.badge.stale{background:#4a3200;color:#ffd34d}
-#tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom)}
-#tabbar button{flex:1;background:none;border:0;color:#aaa;padding:14px 0;font-size:15px}#tabbar button.active{color:#fff;border-top:3px solid #e10600}
-.hint{color:#999;font-size:13px}
+/* F1 觀賽 PWA - 視覺版 v3：純 CSS，無外部字型／圖片／CDN */
+:root{
+--bg:#050607; --bg-2:#0b0d10;
+--surface:#17191d; --surface-2:#1f2228; --surface-3:#262a31;
+--line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16);
+--text:#f5f6f8; --muted:#a7adb8; --faint:#7c828d;
+--red:#e10600; --red-2:#ff2b1f; --red-dark:#7a0300;
+--gold:#ffd34d; --green:#7ee787;
+--radius:18px; --radius-s:12px;
+--shadow:0 10px 28px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35);
+--shadow-hero:0 18px 42px rgba(225,6,0,.28),0 10px 28px rgba(0,0,0,.5);
+--tab-h:62px;
+--safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+--safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+margin:0;color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Microsoft JhengHei",sans-serif;
+font-size:16px;line-height:1.55;letter-spacing:.01em;
+background:
+radial-gradient(120% 46% at 88% -6%,rgba(225,6,0,.22) 0%,rgba(225,6,0,0) 55%),
+radial-gradient(90% 34% at -10% 12%,rgba(255,255,255,.05) 0%,rgba(255,255,255,0) 55%),
+linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 220px,var(--bg) 100%);
+background-attachment:fixed;
+padding-bottom:calc(var(--tab-h) + var(--safe-b) + 22px);
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--red);color:#fff}
+a{color:#ff6d66;text-underline-offset:3px}
+a:active{color:var(--red-2)}
+/* ---------- 頂欄 ---------- */
+header{
+position:sticky;top:0;z-index:50;
+display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+padding:calc(var(--safe-t) + 12px) calc(16px + var(--safe-r)) 12px calc(16px + var(--safe-l));
+background:rgba(5,5,6,.82);
+-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+border-bottom:1px solid var(--line);
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+header::after{
+content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+background:linear-gradient(90deg,var(--red) 0%,var(--red-2) 42%,rgba(225,6,0,0) 82%);
+}
+.brand-mark{display:inline-flex;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.brand-mark svg{display:block;border-radius:10px}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;font-size:20px;font-weight:900;letter-spacing:.04em;margin-right:auto}
+.brand-text small{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--faint);margin-top:3px}
+/* ---------- 狀態徽章（app.js 會切換 badge / badge live / badge stale） ---------- */
+.badge{
+font-size:12px;font-weight:700;line-height:1.3;white-space:nowrap;
+border-radius:999px;padding:6px 11px;background:#2a2d33;color:#cfd3da;
+border:1px solid var(--line-strong);
+}
+.badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9aa0aa;margin-right:6px;vertical-align:1px}
+.badge.live{background:rgba(24,80,38,.55);color:var(--green);border-color:rgba(126,231,135,.35)}
+.badge.live::before{background:var(--green);box-shadow:0 0 8px rgba(126,231,135,.9)}
+.badge.stale{background:rgba(96,66,0,.55);color:var(--gold);border-color:rgba(255,211,77,.32)}
+.badge.stale::before{background:var(--gold);box-shadow:0 0 8px rgba(255,211,77,.8)}
+/* ---------- 版面與標題 ---------- */
+main{padding-left:calc(16px + var(--safe-l));padding-right:calc(16px + var(--safe-r));max-width:720px;margin:0 auto}
+.page{display:none;padding:20px 0 8px}
+.page.active{display:block;animation:page-in .28s ease both}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{
+display:flex;align-items:center;gap:10px;
+font-size:19px;font-weight:850;letter-spacing:.03em;margin:26px 2px 12px;
+}
+.page h2:first-child{margin-top:4px}
+h2::before{content:"";flex:0 0 auto;width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--red-2),var(--red-dark));box-shadow:0 0 10px rgba(225,6,0,.55)}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),rgba(255,255,255,0))}
+p{margin:10px 2px}
+.hint{color:var(--muted);font-size:13px;line-height:1.6}
+/* ---------- 通用卡片 ---------- */
+.card{
+position:relative;overflow:hidden;
+background:linear-gradient(160deg,var(--surface-2) 0%,var(--surface) 58%,#14161a 100%);
+border:1px solid var(--line);border-radius:var(--radius);
+padding:15px 16px;margin:10px 0;box-shadow:var(--shadow);
+line-height:1.6;
+}
+.card b{font-weight:800}
+.card:active{transform:scale(.992)}
+.card{transition:transform .15s ease,border-color .15s ease}
+.card:hover{border-color:var(--line-strong)}
+/* ---------- 下一站：主視覺 Hero ---------- */
+#nextRace .card{
+padding:24px 20px 20px;margin-top:4px;border-radius:22px;
+font-size:17px;line-height:1.65;color:#ffe9e7;
+background:
+linear-gradient(128deg,rgba(255,43,31,.34) 0%,rgba(225,6,0,0) 46%),
+linear-gradient(160deg,#3a0705 0%,#1c0a0a 44%,#101216 100%);
+border:1px solid rgba(255,80,70,.42);box-shadow:var(--shadow-hero);
+}
+#nextRace .card::before{ /* 紅色速度斜線 */
+content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(115deg,transparent 52%,rgba(225,6,0,.5) 52.4%,rgba(225,6,0,.5) 57%,transparent 57.4%,transparent 63%,rgba(255,255,255,.14) 63.4%,rgba(255,255,255,.14) 65%,transparent 65.4%);
+}
+#nextRace .card::after{ /* 右上角格子旗 */
+content:"";position:absolute;top:0;right:0;width:92px;height:46px;opacity:.92;pointer-events:none;
+background:repeating-conic-gradient(#f2f2f2 0% 25%,#151515 0% 50%) 0 0/23px 23px;
+-webkit-mask-image:linear-gradient(225deg,#000 55%,transparent 96%);mask-image:linear-gradient(225deg,#000 55%,transparent 96%);
+border-bottom-left-radius:14px;
+}
+#nextRace .card b{font-size:clamp(24px,6.4vw,32px);font-weight:950;line-height:1.25;letter-spacing:.02em;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+#nextRace{color:var(--muted)}
+/* ---------- 追蹤清單 ---------- */
+#myDrivers .card{border-left:4px solid var(--red);padding-left:14px}
+#myDrivers .card b{color:#fff}
+/* ---------- 車手卡：依目前渲染順序（每隊連續 2 張）配車隊色左框 ---------- */
+#driverList .card{border-left:5px solid var(--red);padding-left:14px}
+#driverList .card:nth-of-type(1),#driverList .card:nth-of-type(2){border-left-color:#ff8000} /* McLaren */
+#driverList .card:nth-of-type(3),#driverList .card:nth-of-type(4){border-left-color:#27f4d2} /* Mercedes */
+#driverList .card:nth-of-type(5),#driverList .card:nth-of-type(6){border-left-color:#4781d7} /* Red Bull */
+#driverList .card:nth-of-type(7),#driverList .card:nth-of-type(8){border-left-color:#e80020} /* Ferrari */
+#driverList .card:nth-of-type(9),#driverList .card:nth-of-type(10){border-left-color:#64c4ff} /* Williams */
+#driverList .card:nth-of-type(11),#driverList .card:nth-of-type(12){border-left-color:#6692ff} /* Racing Bulls */
+#driverList .card:nth-of-type(13),#driverList .card:nth-of-type(14){border-left-color:#229971} /* Aston Martin */
+#driverList .card:nth-of-type(15),#driverList .card:nth-of-type(16){border-left-color:#0093cc} /* Alpine */
+#driverList .card:nth-of-type(17),#driverList .card:nth-of-type(18){border-left-color:#b6babd} /* Haas */
+#driverList .card:nth-of-type(19),#driverList .card:nth-of-type(20){border-left-color:#f50537} /* Audi */
+#driverList .card:nth-of-type(21),#driverList .card:nth-of-type(22){border-left-color:#c8a96a} /* Cadillac */
+.team-title{
+display:flex;align-items:center;gap:10px;
+margin:24px 2px 6px;color:#fff;font-size:16px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;
+}
+.team-title::after{content:"";flex:1;height:1px;background:var(--line)}
+#driverList .team-title:first-child{margin-top:6px}
+.en{color:var(--muted);font-size:14px}
+.pts{float:right;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:10px}
+#driverList label,#myDrivers label{cursor:pointer}
+#driverList input[type="checkbox"]{
+width:22px;height:22px;margin:0 6px 0 0;vertical-align:-5px;cursor:pointer;
+accent-color:var(--red);
+}
+/* ---------- 車隊積分 ---------- */
+#constructorStandings .card{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+#constructorStandings .card .pts{float:none;margin-left:auto}
+#constructorStandings .card:first-child{
+background:linear-gradient(150deg,rgba(255,211,77,.17),var(--surface) 62%);
+border-color:rgba(255,211,77,.4);
+}
+/* ---------- 賽程／新聞／筆記 ---------- */
+#schedule .card{border-left:5px solid var(--red);padding-left:14px;line-height:1.75;font-variant-numeric:tabular-nums}
+#schedule .card b{font-size:17px}
+#scheduleMeta{margin:2px 2px 8px}
+#news .card{line-height:1.65}
+#news .card:active,#notes .card:active{transform:scale(.992)}
+#notes .card{border-left:5px solid #3d434d;padding-left:14px}
+#page-notes> p{
+background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:var(--radius-s);
+padding:13px 15px;color:#d7dae0;line-height:1.7;
+}
+/* ---------- 底部原生風分頁列 ---------- */
+#tabbar{
+position:fixed;left:0;right:0;bottom:0;z-index:50;
+display:flex;align-items:stretch;
+padding:8px calc(6px + var(--safe-r)) calc(var(--safe-b) + 8px) calc(6px + var(--safe-l));
+background:rgba(8,9,11,.86);
+-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+border-top:1px solid var(--line);
+box-shadow:0 -12px 32px rgba(0,0,0,.5);
+}
+#tabbar button{
+flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+min-height:54px;padding:7px 2px 5px;margin:0 2px;
+background:transparent;border:0;border-radius:14px;cursor:pointer;
+color:#8b9099;font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;
+transition:color .16s ease,background .16s ease,transform .1s ease;
+}
+#tabbar button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabbar button:active{transform:scale(.93);background:rgba(255,255,255,.07)}
+#tabbar button:focus-visible{outline:2px solid var(--red-2);outline-offset:2px}
+#tabbar button.active{color:#fff;background:linear-gradient(180deg,rgba(225,6,0,.24),rgba(225,6,0,.08))}
+#tabbar button.active svg{stroke:var(--red-2);filter:drop-shadow(0 0 6px rgba(225,6,0,.65))}
+#tabbar button.active::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red-2);margin-top:1px}
+/* ---------- 小螢幕／無障礙 ---------- */
+@media (max-width:360px){
+.brand-text{font-size:18px}
+.badge{font-size:11px;padding:5px 9px}
+#tabbar button{font-size:11px}
+.pts{float:none;display:block;margin:4px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
