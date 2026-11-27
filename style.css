@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#fff;font-family:-apple-system,"PingFang TC",sans-serif;padding-bottom:76px}
+header{position:sticky;top:0;background:#000;border-bottom:3px solid #e10600;padding:14px 16px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.page{display:none;padding:16px}.page.active{display:block}
+.card{background:#1a1a1a;border-radius:12px;padding:12px;margin:8px 0}
+.team-title{margin:20px 0 4px;color:#ff5a52;font-size:16px}
+.en{color:#bbb}.pts{float:right;color:#ffd34d;font-weight:700}
+.badge{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:#333;color:#ccc}
+.badge.live{background:#123d1e;color:#7ee787}.badge.stale{background:#4a3200;color:#ffd34d}
+#tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid #333;padding-bottom:env(safe-area-inset-bottom)}
+#tabbar button{flex:1;background:none;border:0;color:#aaa;padding:14px 0;font-size:15px}#tabbar button.active{color:#fff;border-top:3px solid #e10600}
+.hint{color:#999;font-size:13px}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>F1 觀賽</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="F1 觀賽">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>F1 觀賽 <span id="cacheStatus" class="badge">載入中…</span></header>
+<main>
+<section id="page-home" class="page active">
+<h2>下一站</h2><div id="nextRace">載入中…</div>
+<h2>我追蹤的車手</h2><div id="myDrivers"></div>
+</section>
+<section id="page-drivers" class="page">
+<h2>車隊與車手（2026・22 位）</h2><div id="driverList"></div>
+<h2>車隊積分</h2><div id="constructorStandings"></div>
+<p class="hint">勾選 ★＝加入追蹤；積分來自 Jolpica，抓不到時顯示「—」</p>
+</section>
+<section id="page-schedule" class="page">
+<h2>2026 賽程（台北時間）</h2><div id="scheduleMeta" class="hint"></div><div id="schedule"></div>
+</section>
+<section id="page-news" class="page"><h2>追蹤車手新聞</h2><p class="hint">下一版接 RSS 代理後自動過濾</p><div id="news"></div></section>
+<section id="page-notes" class="page">
+<h2>觀賽筆記</h2>
+<p>台灣看：ELTA.tv（最完整，練習＋F2/F3 在 MAX 台）／MOD 愛爾達體育 1–4 台／緯來體育台（排位＋正賽，看節目表）</p>
+<div id="notes"></div>
+</section>
+</main>
+<nav id="tabbar">
+<button data-page="home" class="active">首頁</button><button data-page="drivers">車手</button>
+<button data-page="schedule">賽程</button><button data-page="news">新聞</button><button data-page="notes">筆記</button>
+</nav>
+<script src="drivers2026.js"></script>
+<script src="app.js"></script>
+</body></html>
