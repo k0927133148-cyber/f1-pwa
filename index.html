@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>F1 觀賽</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#050505">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +15,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>F1 觀賽 <span id="cacheStatus" class="badge">載入中…</span></header>
+<header>
+<span class="brand-mark" aria-hidden="true">
+<svg viewBox="0 0 48 48" width="34" height="34" focusable="false">
+<rect x="2" y="2" width="44" height="44" rx="10" fill="#111"/>
+<path d="M6 34 L42 14 L42 21 L6 41 Z" fill="#e10600"/>
+<g>
+<rect x="27" y="7" width="7" height="7" fill="#fff"/><rect x="34" y="7" width="7" height="7" fill="#555"/>
+<rect x="27" y="14" width="7" height="7" fill="#555"/><rect x="34" y="14" width="7" height="7" fill="#fff"/>
+</g>
+<text x="7" y="29" font-family="Arial,sans-serif" font-size="15" font-weight="900" fill="#fff">F1</text>
+</svg>
+</span>
+<span class="brand-text">F1 觀賽<small>2026 SEASON・TAIPEI TIME</small></span>
+<span id="cacheStatus" class="badge">載入中…</span>
+</header>
 <main>
 <section id="page-home" class="page active">
 <h2>下一站</h2><div id="nextRace">載入中…</div>
@@ -35,9 +50,27 @@
 <div id="notes"></div>
 </section>
 </main>
-<nav id="tabbar">
-<button data-page="home" class="active">首頁</button><button data-page="drivers">車手</button>
-<button data-page="schedule">賽程</button><button data-page="news">新聞</button><button data-page="notes">筆記</button>
+<nav id="tabbar" aria-label="主分頁">
+<button data-page="home" class="active" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 9.8V20h11.6V9.8"/><path d="M9.8 20v-5.4h4.4V20"/></svg>
+<span>首頁</span>
+</button>
+<button data-page="drivers" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3.8v5.8M4.6 15.5l5 -2.9M19.4 15.5l-5-2.9"/></svg>
+<span>車手</span>
+</button>
+<button data-page="schedule" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3.8v3.4M16 3.8v3.4M8 14.5h3M13.5 14.5h3"/></svg>
+<span>賽程</span>
+</button>
+<button data-page="news" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h12.5V19H5z"/><path d="M17.5 9.5H20V19h-2.5"/><path d="M8 9h6.5M8 12.5h6.5M8 16h4"/></svg>
+<span>新聞</span>
+</button>
+<button data-page="notes" type="button">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h9L19 8.5V19.5H6z"/><path d="M14.5 4.5v4.5H19"/><path d="M9 13.2l5.8-5.8 1.7 1.7L10.7 15 8.8 15.4z"/></svg>
+<span>筆記</span>
+</button>
 </nav>
 <script src="drivers2026.js"></script>
 <script src="app.js"></script>
